@@ -320,7 +320,7 @@ select:disabled,input[readonly]{background:var(--soft);color:var(--ink);opacity:
           <b class="ph-date">12/21<small>（一）13:30–16:30</small></b>
           <span class="ph-name">GIS中心聖誕二手好物市集</span>
           <span class="ph-meta">登陽 ICC 22 樓交誼廳 · 五家子公司各 20 件，共 100 件 · 每件 5–100 元</span>
-          <span class="ph-due">⏰ 集團收件截止：12/16（三）</span>
+          <span class="ph-due">⏰ 集團收件已於 12/16（三）截止</span>
           <span class="ph-go">前往我要上架 ›</span>
         </a>
         <a class="phase p2" href="#map">
@@ -336,7 +336,7 @@ select:disabled,input[readonly]{background:var(--soft);color:var(--ink);opacity:
       <div>
         <h2>易圖同仁怎麼參加</h2>
         <div class="flow">
-          <div><b>1. 參加 12/21 集團ESG市集</b><span>在「我要上架」上架商品，勾選「參加 12/21 集團ESG二手好物市集」，售價需 100 元以內（5 的倍數），並填報好物登記表單。確認 20 個選品名單後會通知賣家，再請賣家把商品交給乃皜。</span></div>
+          <div><b>1. 參加 12/21 集團ESG市集（12/16 已截止收件）</b><span>在「我要上架」上架商品，勾選「參加 12/21 集團ESG二手好物市集」，售價需 100 元以內（5 的倍數），並填報好物登記表單。確認 20 個選品名單後會通知賣家，再請賣家把商品交給乃皜。</span></div>
           <div><b>2. 參加 12/22–24 易圖二手市集</b><span>登入公司信箱，綁定座位（攤位），在「我要上架」上架商品（不限金額），就可以在「空間地圖」看到囉。</span></div>
           <div><b>3. 沒賣出就回座位</b><span>如參加 12/21 集團市集未售出，會自動回到你座位上的易圖攤位繼續賣。</span></div>
         </div>
@@ -500,6 +500,9 @@ select:disabled,input[readonly]{background:var(--soft);color:var(--ink);opacity:
 <script src="js/config.js"></script>
 <script>
 {
+// 12/21 集團市集收件開關：截止後設 false，同仁就不能再報名（管理員仍可在選品清冊管理）
+const GROUP_OPEN=false;
+document.getElementById('gjoin').hidden=!GROUP_OPEN;
 const PAGE_T=Date.now()-60e3;const CLOUDMODE=!!(window.APP_CONFIG&&APP_CONFIG.firebase);let USER=null,ADMIN=false,INTBY={},PEOPLE=[],MYSEAT=undefined,CLAIMS={};
 const SEATS={"606":[["606-01",2.51,1.81,0,"廷柔"],["606-02",3.76,1.81,0,"筱晴"],["606-03",6.69,1.88,0,"佳薇"],["606-04",10.88,1.88,0,"玉德"],["606-05",13.13,1.89,0,"雅齡"],["606-06",2.03,3.75,1,""],["606-07",4.07,3.84,0,"則宇"],["606-08",6.32,3.82,0,"嘉珉"],["606-09",7.0,3.84,0,"敬翰"],["606-10",9.48,3.82,0,"歆評"],["606-11",10.2,3.82,0,"建森"],["606-12",12.63,3.79,0,"盧志"],["606-13",13.32,3.82,0,"芝伶"],["606-14",15.75,3.74,0,"浿禎"],["606-15",2.03,5.49,1,""],["606-16",4.04,5.49,1,""],["606-17",6.34,5.51,0,"衣淇"],["606-18",7.05,5.52,0,"冠廷"],["606-19",9.54,5.51,0,"品印"],["606-20",10.17,5.51,0,"育如"],["606-21",12.59,5.51,0,"乃皜"],["606-22",13.32,5.52,0,"志展"],["606-23",15.78,5.52,0,"依瑾"]],"614":[["614-01",1.7,1.99,0,"朝棋"],["614-02",3.98,1.97,0,"暐尊"],["614-03",0.34,3.6,0,"亭恩"],["614-04",2.93,3.63,0,"逸平"],["614-05",3.62,3.67,1,""],["614-06",6.24,3.31,0,"泓任"],["614-07",0.34,5.43,0,"芳佑"],["614-08",2.91,5.43,0,"子淮"],["614-09",3.68,5.43,0,"少茜"],["614-10",6.29,5.47,0,"承維"]],"620":[["620-01",4.13,1.21,1,""],["620-02",4.93,1.21,1,""],["620-03",7.52,1.32,0,"羽茜"],["620-04",8.28,1.26,0,"琬馨"],["620-05",10.96,1.17,0,"佳均"],["620-06",4.15,2.47,1,""],["620-07",4.91,2.47,1,""],["620-08",11.76,1.76,0,"玉真"],["620-09",7.54,2.97,0,"偉華"],["620-10",8.28,2.93,0,"柏瑩"],["620-11",10.89,2.93,0,"琬婷"],["620-12",4.93,5.42,0,"璦菱"],["620-13",7.57,5.42,1,""],["620-14",8.32,5.44,0,"珮綺"],["620-15",10.9,5.42,0,"惠羽"],["620-16",4.15,6.3,0,"佩伃"],["620-17",7.57,7.13,1,""],["620-18",8.3,7.11,0,"佳雯"],["620-19",11.69,6.41,0,"靖雅"],["620-20",4.95,7.18,0,"榮浤"],["620-21",10.9,7.15,0,"珮茹"]],"618":[["618-01",6.06,1.39,0,"佑耕"],["618-02",9.27,1.39,0,"銘賢"],["618-03",13.88,1.41,0,"志偉"],["618-04",3.67,3.21,1,""],["618-05",6.19,3.21,1,""],["618-06",6.89,3.21,1,""],["618-07",9.32,3.16,0,"守陽"],["618-08",10.05,3.18,0,"金億"],["618-09",12.57,3.27,0,"冠穎"],["618-10",13.28,3.27,0,"建安"],["618-11",15.76,3.18,0,"弘霖"],["618-12",2.96,4.86,0,"崇恩"],["618-13",6.15,4.89,1,""],["618-14",6.91,4.89,0,"奕洋"],["618-15",9.34,4.88,0,"育萱"],["618-16",10.05,4.89,0,"陳瑋"],["618-17",12.57,4.89,0,"凱鈞"],["618-18",13.28,4.89,0,"冠閔"],["618-19",15.74,4.89,0,"忠晏"]],"604-1":[["604-1-01",1.8,2.9,0,"處長"]]};
 const DEPS=[
@@ -730,10 +733,10 @@ function startEdit(id){const i=items.find(x=>x.id===id&&x.mine);if(!i)return;EDI
     if(!(CLOUDMODE&&MYSEAT)){sdep.value=i.dep;fillSeats();sseat.value=i.seat;f.seller.value=i.seller}
     f.classList.add('editing');document.getElementById('gjoin').hidden=true;f.querySelector('button[type=submit]').textContent='儲存修改';
     okbox.innerHTML='<div class="ok"><span>正在編輯「'+esc(i.title)+'」，改完按「儲存修改」。照片不換就不用重選。</span><button type="button" class="btn sm ghost" data-cancel>取消編輯</button></div>';f.title.focus()},0)}
-function endEdit(keepMsg){EDIT=null;f.classList.remove('editing');document.getElementById('gjoin').hidden=false;f.querySelector('button[type=submit]').textContent='上架到我的攤位';
+function endEdit(keepMsg){EDIT=null;f.classList.remove('editing');document.getElementById('gjoin').hidden=!GROUP_OPEN;f.querySelector('button[type=submit]').textContent='上架到我的攤位';
   f.title.value='';f.desc.value='';photo='';pv.textContent='加照片';resetMode();if(!keepMsg)okbox.innerHTML='';gCheck()}
 okbox.addEventListener('click',e=>{if(e.target.closest('[data-cancel]')){endEdit();location.hash='#mine'}});
-function gOK(){const m=f.querySelector('input[name=mode]:checked').value,p=+f.elements.price.value;return m==='sell'&&p>=5&&p<=100&&p%5===0}
+function gOK(){if(!GROUP_OPEN)return false;const m=f.querySelector('input[name=mode]:checked').value,p=+f.elements.price.value;return m==='sell'&&p>=5&&p<=100&&p%5===0}
 let gTouched=false;
 function gCheck(){const ok=gOK(),y=document.getElementById('joing'),n=document.getElementById('joingno'),h=document.getElementById('gjoinhint');
   y.disabled=!ok;if(!ok){n.checked=true}else if(!gTouched){y.checked=true}
@@ -756,7 +759,7 @@ function drawInt(){const box=document.getElementById('intbox');if(!box)return;
 document.getElementById('intbox').addEventListener('click',e=>{if(e.target.closest('[data-sd]')){SHOWDONE=!SHOWDONE;drawInt();return}const r=e.target.closest('[data-rep]'),all=e.target.closest('[data-rall]');if(!window.CLOUD)return;
   if(r)CLOUD.markReplied([r.dataset.rep],r.dataset.v==='1');
   if(all){const ids=[];for(const id in INTBY)for(const x of INTBY[id])if(!x.replied)ids.push(x.id);CLOUD.markReplied(ids,true).then(ok=>ok&&toast('已全部標為已回覆。'))}});
-function drawMine(){drawInt();const m=items.filter(i=>i.mine);mine.innerHTML=m.length?m.map(i=>'<div class="mini'+(i.sold?' sold':'')+'">'+thumb(i)+'<div><b>'+esc(i.title)+'</b><span class="loc">'+dep(i.dep).name+' '+esc(i.seat)+(i.sold?' · 已成交':'')+('')+(i.state==='group'?' · <b>'+(i.forced?'已被選入 12/21 集團市集':'12/21 在集團市集')+'</b>':'')+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+(!i.sold&&i.state!=='group'&&i.mode==='sell'&&i.price>=5&&i.price<=100&&i.price%5===0&&!i.gid?'<button class="btn sm ghost" data-g="'+i.id+'">報名集團市集</button>':'')+'<button class="btn sm" data-edit="'+i.id+'">編輯</button><button class="btn sm ghost" data-t="'+i.id+'">'+(i.sold?'重新上架':'標記成交')+'</button><button class="btn sm ghost" data-del="'+i.id+'">下架</button></div></div>').join(''):'<div class="empty">還沒有上架的物品，<a href="#sell">去上架第一件</a>。</div>';drawPick()}
+function drawMine(){drawInt();const m=items.filter(i=>i.mine);mine.innerHTML=m.length?m.map(i=>'<div class="mini'+(i.sold?' sold':'')+'">'+thumb(i)+'<div><b>'+esc(i.title)+'</b><span class="loc">'+dep(i.dep).name+' '+esc(i.seat)+(i.sold?' · 已成交':'')+('')+(i.state==='group'?' · <b>'+(i.forced?'已被選入 12/21 集團市集':'12/21 在集團市集')+'</b>':'')+'</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+(GROUP_OPEN&&!i.sold&&i.state!=='group'&&i.mode==='sell'&&i.price>=5&&i.price<=100&&i.price%5===0&&!i.gid?'<button class="btn sm ghost" data-g="'+i.id+'">報名集團市集</button>':'')+'<button class="btn sm" data-edit="'+i.id+'">編輯</button><button class="btn sm ghost" data-t="'+i.id+'">'+(i.sold?'重新上架':'標記成交')+'</button><button class="btn sm ghost" data-del="'+i.id+'">下架</button></div></div>').join(''):'<div class="empty">還沒有上架的物品，<a href="#sell">去上架第一件</a>。</div>';drawPick()}
 mine.addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');if(ed){startEdit(ed.dataset.edit);return}const g=e.target.closest('[data-g]');if(g){toGroup(items.find(x=>x.id===g.dataset.g));return}const t=e.target.closest('[data-t],[data-del]');if(!t)return;if(t.dataset.t){const i=items.find(x=>x.id===t.dataset.t);i.sold=!i.sold}else{if(!t.dataset.sure){const it=items.find(x=>x.id===t.dataset.del);t.dataset.sure=1;t.textContent=it&&it.state==='group'?'確定下架？也會從選品清冊移除':'確定下架？';return}const gone=items.find(x=>x.id===t.dataset.del);items=items.filter(x=>x.id!==t.dataset.del);if(EDIT===t.dataset.del)endEdit();
     // 下架時，這件在 12/21 選品清冊裡的登記也一起刪掉
     const gl=GS.items.filter(g=>g.yid===t.dataset.del||(gone&&gone.gid&&g.id===gone.gid));if(gl.length){GS.items=GS.items.filter(g=>!gl.includes(g));gsave();drawList2();toast('已下架，也從 12/21 選品清冊移除'+gl.map(g=>' '+g.code).join('')+'。')}}save();drawMine();drawList()});
@@ -1036,10 +1039,10 @@ function gate(){
   document.querySelector('nav a[data-v=list]').hidden=!ADMIN;
   drawClaim();
   for(const b of document.querySelectorAll('[data-local]'))b.style.display='none';
-  for(const [v,need] of [['sell','user'],['mine','user'],['register','user'],['list','admin']]){
+  for(const [v,need] of [['sell','user'],['mine','user'],['register',GROUP_OPEN?'user':'admin'],['list','admin']]){
     const sec=document.getElementById('v-'+v);let g=sec.querySelector(':scope>.gate');if(!g){g=document.createElement('div');g.className='gate';sec.querySelector('h1').after(g)}
     const ok=need==='admin'?ADMIN:!!USER;sec.classList.toggle('locked',!ok);g.hidden=ok;
-    g.innerHTML=ok?'':USER?'<b>這一頁只有管理員可以查看。</b><p>如果你需要權限，請聯絡活動負責人。</p>':'<b>請先用公司 Google 帳號登入</b><p>登入後就能上架你的物品、登記集團好物，也能按「我有興趣」通知賣家。</p><button class="btn" type="button" data-login>用公司 Google 帳號登入</button>'}}
+    g.innerHTML=ok?'':USER?(v==='register'?'<b>12/21 集團ESG二手好物市集已於 12/16（三）截止收件。</b><p>還是可以在「我要上架」上架商品，12/22–24 在你座位的易圖攤位賣。</p><a class="btn" href="#sell">去我要上架</a>':'<b>這一頁只有管理員可以查看。</b><p>如果你需要權限，請聯絡活動負責人。</p>'):'<b>請先用公司 Google 帳號登入</b><p>登入後就能上架你的物品、登記集團好物，也能按「我有興趣」通知賣家。</p><button class="btn" type="button" data-login>用公司 Google 帳號登入</button>'}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-login]')){window.CLOUD?CLOUD.login():toast('雲端還在連線中，請稍候再試。')}if(e.target.closest('[data-logout]')&&window.CLOUD)CLOUD.logout()});
 const refreshAll=()=>{drawMine();drawList();drawList2();if(document.getElementById('v-map').classList.contains('on'))render()};
 function drawClaim(){
